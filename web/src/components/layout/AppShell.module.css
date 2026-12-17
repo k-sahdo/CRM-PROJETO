@@ -1,0 +1,246 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.skip {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100dvh;
+  padding: 1.25rem 0.875rem;
+  border-right: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  border-radius: var(--radius-control);
+}
+
+.logo {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.searchButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.375rem;
+  padding: 0 0.5rem 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.searchButton:hover {
+  border-color: var(--ink-3);
+  color: var(--ink-2);
+}
+
+.searchButton svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.searchButton span {
+  flex: 1;
+  text-align: left;
+}
+
+.kbd {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  font-family: inherit;
+  font-size: var(--text-xs);
+}
+
+.nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 2.375rem;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-control);
+  color: var(--ink-2);
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.navLink svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.navLink:hover {
+  background: var(--surface-sunk);
+  color: var(--ink);
+}
+
+.navLink[aria-current="page"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    inset 3px 0 0 var(--accent),
+    0 1px 2px rgb(26 34 48 / 0.06);
+}
+
+.navLink[aria-current="page"] svg {
+  color: var(--accent);
+}
+
+.demo {
+  margin-top: auto;
+  padding: 0.875rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-card);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.demo strong {
+  color: var(--ink);
+}
+
+.demo button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.demo button:hover {
+  text-decoration: underline;
+}
+
+.demo button svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.main {
+  min-width: 0;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem) 4rem;
+}
+
+.main:focus {
+  outline: none;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0 0;
+    flex-direction: row;
+    height: auto;
+    padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    border-right: 0;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .brand,
+  .demo {
+    display: none;
+  }
+
+  .searchButton {
+    order: 2;
+    justify-content: center;
+    width: 3rem;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .searchButton span,
+  .searchButton kbd {
+    display: none;
+  }
+
+  .searchButton svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .nav {
+    flex: 1;
+  }
+
+  .nav ul {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .navLink {
+    flex-direction: column;
+    gap: 0.15rem;
+    height: auto;
+    padding: 0.35rem 0.5rem;
+    font-size: var(--text-xs);
+  }
+
+  .navLink[aria-current="page"] {
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .main {
+    padding-bottom: 6rem;
+  }
+}

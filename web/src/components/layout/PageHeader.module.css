@@ -1,0 +1,22 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: var(--text-2xl);
+}
+
+.summary {
+  margin-top: 0.3rem;
+  color: var(--ink-2);
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}

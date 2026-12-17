@@ -1,0 +1,26 @@
+select.filter {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 11rem;
+}
+
+@media (max-width: 640px) {
+  select.filter {
+    flex: 1 1 9rem;
+    min-width: 0;
+  }
+}
+
+.loading {
+  height: 24rem;
+  border-radius: var(--radius-panel);
+  background: linear-gradient(90deg, var(--surface-sunk), var(--paper), var(--surface-sunk));
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite linear;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

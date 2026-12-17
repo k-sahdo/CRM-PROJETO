@@ -1,0 +1,115 @@
+.card {
+  position: relative;
+  padding: 0.8rem 2rem 0.75rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  cursor: grab;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+}
+
+.card[data-dragging] {
+  opacity: 0.35;
+}
+
+/* The tilt lives on an inner element: dnd-kit measures the outer box, and a
+   rotated box is wider, which would confuse keyboard moves between columns. */
+.overlay {
+  cursor: grabbing;
+}
+
+.overlay > .card {
+  box-shadow: var(--shadow-drag);
+  transform: rotate(-1.5deg);
+  cursor: grabbing;
+}
+
+.title {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.title:hover {
+  color: var(--accent);
+}
+
+.company {
+  margin-top: 0.15rem;
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+
+.value {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+  margin-top: 0.4rem;
+}
+
+.due {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.due svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.due[data-overdue] {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.handle {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.35rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink-3);
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle:hover {
+  background: var(--surface-sunk);
+  color: var(--ink);
+}
+
+.handle svg {
+  width: 1rem;
+  height: 1rem;
+}

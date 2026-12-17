@@ -1,0 +1,142 @@
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+
+:root {
+  /* Surfaces */
+  --paper: #f1f3ef;
+  --surface: #ffffff;
+  --surface-sunk: #e8ebe6;
+  --line: #d9ded6;
+  --line-strong: #bfc6bc;
+
+  /* Text */
+  --ink: #1a2230;
+  --ink-2: #485263;
+  --ink-3: #697384;
+
+  /* Action colour: ultramarine. Also the darkest step of the pipeline ramp,
+     because "negotiation" is the stage closest to money. */
+  --accent: #2b3bcc;
+  --accent-hover: #2230b0;
+  --accent-soft: #e6e8fb;
+  --on-accent: #ffffff;
+
+  --stage-lead: #c7cef4;
+  --stage-qualified: #97a2ec;
+  --stage-proposal: #6170e0;
+  --stage-negotiation: #2b3bcc;
+  --stage-won: #157a55;
+  --stage-lost: #a8473e;
+
+  --success: #157a55;
+  --success-soft: #def1e8;
+  --danger: #b3261e;
+  --danger-soft: #fbe5e3;
+  --muted-soft: #eceee9;
+
+  --font-display: "Bricolage Grotesque Variable", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans Variable", "Segoe UI", system-ui, sans-serif;
+
+  /* Type scale (1.2 ratio on a 15px base) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+
+  --radius-panel: 14px;
+  --radius-card: 10px;
+  --radius-control: 8px;
+
+  --shadow-lift: 0 1px 2px rgb(26 34 48 / 0.06), 0 8px 24px -12px rgb(26 34 48 / 0.25);
+  --shadow-drag: 0 2px 4px rgb(26 34 48 / 0.08), 0 18px 40px -14px rgb(26 34 48 / 0.45);
+
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+
+  --sidebar-width: 232px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
